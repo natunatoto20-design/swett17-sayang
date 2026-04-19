@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sweet 17</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: black;
+      color: white;
+    }
+
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 1s;
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .desc {
+      font-size: 16px;
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .btn {
+      margin-top: 15px;
+      padding: 10px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      cursor: pointer;
+    }
+
+    #secret {
+      display: none;
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ffd1dc;
+    }
+  </style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<div class="container">
+
+  <!-- FOTO 1 -->
+  <div class="slide" id="slide1" style="background-image: url('foto1.jpg');"></div>
+
+  <!-- FOTO 2 -->
+  <div class="slide" id="slide2" style="background-image: url('foto2.jpg'); opacity:0;"></div>
+
+  <div class="overlay">
+    <h1>🎉 Happy Sweet Seventeen</h1>
+    <h2>Jezlyne Benedikta Indah 💖</h2>
+
+    <div class="desc">
+      Hari ini adalah hari yang sangat spesial, karena seseorang yang begitu berarti dalam hidupku bertambah usia 💖  
+      <br><br>
+      Selamat ulang tahun yang ke-17 sayangku, Jezlyne Benedikta Indah.  
+      Di umur yang baru ini, aku berharap kamu selalu diberikan kebahagiaan tanpa batas, kesehatan yang selalu menyertai, dan semua impian yang kamu inginkan bisa tercapai satu per satu 🌸  
+      <br><br>
+      Terima kasih sudah hadir di hidupku, membawa warna, tawa, dan kebahagiaan yang tidak bisa digantikan oleh apapun.  
+      Kamu itu berharga banget buat aku, lebih dari yang bisa aku jelaskan dengan kata-kata ❤️  
+      <br><br>
+      Aku harap di setiap langkahmu ke depan, aku masih bisa ada di sampingmu, menemani, menjaga, dan mencintaimu dengan cara terbaik yang aku bisa 💞  
+      <br><br>
+      Happy Sweet Seventeen, cintaku 🎂✨
+    </div>
+
+    <button class="btn" onclick="showSecret()">💌 Pesan Rahasia</button>
+
+    <div id="secret">
+      Aku sayang kamu hari ini, besok, dan seterusnya 💖  
+      Jangan pernah pergi ya ❤️
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showSecret() {
+    document.getElementById("secret").style.display = "block";
+  }
+
+  // efek ganti slide kayak tiktok
+  let current = 0;
+  const slides = [
+    document.getElementById("slide1"),
+    document.getElementById("slide2")
+  ];
+
+  setInterval(() => {
+    slides[current].style.opacity = 0;
+    current = (current + 1) % slides.length;
+    slides[current].style.opacity = 1;
+  }, 4000);
+</script>
+
+</body>
+</html>
